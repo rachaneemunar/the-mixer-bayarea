@@ -100,21 +100,3 @@ After deploying with env vars set:
 - **Brevo free tier**: 300 emails / day, unlimited contacts.
 
 So at this volume, the whole stack is $0/month.
-
----
-
-## Confirmation email after signup
-
-Right after someone signs up, `netlify/functions/brevo-signup.js` sends them a
-confirmation email using a Brevo **transactional template**.
-
-1. In Brevo: **Transactional → Templates** — open the "Mixer – Signup Confirmation"
-   template (or create one) and paste your HTML. Personalize with
-   `{{ params.FIRSTNAME }}`, `{{ params.LASTNAME }}`, `{{ params.COMPANY }}`, `{{ params.PROFESSION }}`.
-   Make sure the template is **Active**.
-2. In Netlify → **Environment variables**, set `BREVO_CONFIRMATION_TEMPLATE_ID`
-   to the template's ID number, then redeploy.
-
-Leave `BREVO_CONFIRMATION_TEMPLATE_ID` unset to switch the email off. If the
-email ever fails, the signup still goes through and the error shows in the
-function logs.
