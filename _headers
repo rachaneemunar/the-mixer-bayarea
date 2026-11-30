@@ -5,3 +5,8 @@
 
 /photos/*
   Cache-Control: public, max-age=31536000, immutable
+
+/save-the-date-dec16.ics
+  Content-Type: text/calendar; charset=utf-8
+  Content-Disposition: attachment; filename="senior-pro-network-dec-16.ics"
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Senior Pro Network//Save the Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:spn-20261216@seniorpronetwork.org
+DTSTAMP:20261130T000000Z
+DTSTART:20261217T000000Z
+DTEND:20261217T020000Z
+SUMMARY:Senior Pro Network: Holiday Networking Event
+DESCRIPTION:Senior Pro Network holiday networking event. Details: https://seniorpronetwork.org
+LOCATION:Atria at Foster Square\, 707 Thayer Lane\, Foster City\, CA 94404
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Senior Pro Network Holiday Networking Event at Atria at Foster Square
+END:VALARM
+END:VEVENT
+END:VCALENDAR
