@@ -141,6 +141,52 @@ exports.handler = async function (event) {
       };
     }
 
+    // Send the "you're confirmed" email right after signup, using a Brevo
+    // transactional template. Set BREVO_CONFIRMATION_TEMPLATE_ID in Netlify to
+    // the template's ID to turn this on; leave it unset to turn it off.
+    // A failed email is logged but never blocks the signup itself.
+    const confirmationTemplateId = Number(
+      String(process.env.BREVO_CONFIRMATION_TEMPLATE_ID || "").replace(/[^0-9]/g, "")
+    );
+
+    if (confirmationTemplateId > 0) {
+      try {
+        const emailResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "api-key": process.env.BREVO_API_KEY
+          },
+          body: JSON.stringify({
+            templateId: confirmationTemplateId,
+            to: [
+              {
+                email: email.trim(),
+                name: (firstName.trim() + " " + lastName.trim()).trim()
+              }
+            ],
+            // Usable in the template as {{ params.FIRSTNAME }} etc.
+            params: {
+              FIRSTNAME: firstName.trim(),
+              LASTNAME: lastName.trim(),
+              PROFESSION: profession.trim(),
+              COMPANY: company.trim()
+            }
+          })
+        });
+
+        if (!emailResponse.ok) {
+          const emailError = await emailResponse.text().catch(function () {
+            return "";
+          });
+          console.error("Brevo confirmation email error:", emailResponse.status, emailError);
+        }
+      } catch (emailErr) {
+        console.error("Brevo confirmation email exception:", emailErr);
+      }
+    }
+
     return {
       statusCode: 200,
       headers,
