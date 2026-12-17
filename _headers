@@ -1,6 +1,11 @@
 /save-the-date.ics
   Content-Type: text/calendar; charset=utf-8
-  Content-Disposition: attachment; filename="senior-pro-network-aug-26.ics"
+  Content-Disposition: attachment; filename="senior-pro-network-jan-27.ics"
+  Cache-Control: public, max-age=3600
+
+/save-the-date-jan27.ics
+  Content-Type: text/calendar; charset=utf-8
+  Content-Disposition: attachment; filename="senior-pro-network-jan-27.ics"
   Cache-Control: public, max-age=3600
 
 /photos/*

@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Senior Pro Network//Save the Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:spn-20270127@seniorpronetwork.org
+DTSTAMP:20261214T000000Z
+DTSTART:20270128T000000Z
+DTEND:20270128T020000Z
+SUMMARY:January Senior Pro Network
+DESCRIPTION:Senior Pro Network networking event. Details: https://seniorpronetwork.org/#confirmation
+LOCATION:The Trousdale\, 1600 Trousdale Drive\, Burlingame\, CA
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Tomorrow: Senior Pro Network at The Trousdale
+END:VALARM
+END:VEVENT
+END:VCALENDAR
