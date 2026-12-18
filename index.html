@@ -2665,7 +2665,9 @@
   });
   function routeFromHash(){
     var h = (location.hash || '#home').replace('#','');
-    if(h === 'register'){ showPage('home', 'tmRegister'); } else { showPage(h, null); }
+    if(h === 'register'){ showPage('home', 'tmRegister'); }
+    else if(h.indexOf('gallery-') === 0){ openGallery(h.slice(8)); showPage('gallery', null); }
+    else { showPage(h, null); }
   }
   window.addEventListener('popstate', routeFromHash);
   window.addEventListener('hashchange', routeFromHash);
@@ -3029,6 +3031,7 @@
       id: 'oct2026',
       tab: 'October 2026',
       sub: 'Ivy Park at Belmont',
+      drive: 'https://drive.google.com/drive/folders/1c06aFlfCE0VCbYuv4f8kPj0hjp6wvMH8',
       photos: [
         { file:'oct2026-02.jpg', cap:'Our Halloween networking crowd', ar:'7/5' },
         { file:'oct2026-03.jpg', cap:'The patio at Ivy Park', ar:'7/5' },
@@ -3058,6 +3061,23 @@
         { file:'oct2026-31.jpg', cap:'A Halloween toast', ar:'5/7' },
         { file:'oct2026-32.jpg', cap:'Jowett and friends', ar:'5/7' },
         { file:'oct2026-33.jpg', cap:'Butterfly selfie', ar:'1/1' }
+      ]
+    },
+    {
+      id: 'dec2026',
+      tab: 'December 2026',
+      sub: 'Atria at Foster Square',
+      drive: 'https://drive.google.com/drive/folders/1b9zDNNbmlDKUgTGekFUCaexr7nQiWjBZ?usp=sharing',
+      photos: [
+        { file:'dec2026-02.jpg', cap:'Viv with the raffle prizes', ar:'3/4' },
+        { file:'dec2026-04.jpg', cap:'On the mic at the raffle table', ar:'3/4' },
+        { file:'dec2026-06.jpg', cap:'Ben, Zyra, Joni, and Early Joy', ar:'3/4' },
+        { file:'dec2026-07.jpg', cap:'Shima and a fellow guest', ar:'3/4' },
+        { file:'dec2026-08.jpg', cap:'Andy in his holiday best', ar:'3/4' },
+        { file:'dec2026-03.jpg', cap:'Gathered for the announcements', ar:'4/3' },
+        { file:'dec2026-05.jpg', cap:'Rina and a friend with a prize basket', ar:'4/3' },
+        { file:'dec2026-09.jpg', cap:'Mark on dessert duty', ar:'3/4' },
+        { file:'dec2026-10.jpg', cap:'Dessert from the Atria kitchen', ar:'3/4' }
       ]
     },
     {
@@ -3171,6 +3191,13 @@
     lbRender();
   }
 
+  /* Opens one event's gallery from a link such as /#gallery-dec2026 */
+  function openGallery(id){
+    for(var i = 0; i < GALLERIES.length; i++){
+      if(GALLERIES[i].id === id){ galIndex = i; renderGallery(); return; }
+    }
+  }
+
   function initGallery(){
     var tabs = document.getElementById('tmGalTabs');
     var panel = document.getElementById('tmGalPanel');
@@ -3234,11 +3261,7 @@
   /* ---------- Initial render / deep-link ---------- */
   initGallery();
   renderCalendar();
-  (function(){
-    var h = (location.hash || '#home').replace('#','');
-    if(h === 'register'){ showPage('home', 'tmRegister'); }
-    else { showPage(h, null); }
-  })();
+  routeFromHash();
 })();
 </script>
 <script>
